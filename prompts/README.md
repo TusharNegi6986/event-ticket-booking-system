@@ -11,6 +11,7 @@ This is a raw database-record export from the local OpenCode SQLite session data
 - Session: FastAPI backend foundation with health check
 - Recorded messages: 240
 - Recorded parts: 739
+- The submitted copy redacts the local Windows user-directory path; the local OpenCode SQLite database remains the source record.
 
 This is a raw database export, not an official OpenCode transcript export. The submitted copy has the local Windows user path redacted.
 
