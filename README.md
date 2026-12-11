@@ -96,8 +96,8 @@ Booking and cancellation operations are handled by the backend using database tr
 │   │   ├── auth/              # Authentication context
 │   │   ├── components/        # Shared UI components
 │   │   ├── lib/               # API client and utilities
-│   │   ├── pages/              # Application pages and tests
-│   │   └── types/              # TypeScript API types
+│   │   ├── pages/             # Application pages and tests
+│   │   └── types/             # TypeScript API types
 │   ├── .env.example
 │   ├── package.json
 │   └── vite.config.ts
@@ -105,7 +105,8 @@ Booking and cancellation operations are handled by the backend using database tr
 ├── prompts/                   # Available AI conversation records
 ├── screenshots/               # Application screenshots
 ├── docker-compose.yml         # PostgreSQL development/test services
-├── AI_USAGE.md                # AI assistance disclosure
+├── AI_USAGE.md                # Detailed AI assistance disclosure
+├── TEST_REPORT.md              # Test and verification report
 ├── README.md
 └── .gitignore
 ```
@@ -399,6 +400,8 @@ The frontend tests cover:
 - Role-based route protection.
 - Loading and empty states.
 
+For the detailed test results, see [`TEST_REPORT.md`](TEST_REPORT.md).
+
 ## Screenshots
 
 The `screenshots/` directory contains screenshots captured from the running application.
@@ -425,16 +428,71 @@ The current implementation has the following limitations:
 - Event deletion cascades to associated bookings.
 - Frontend automated tests use jsdom; a browser-based end-to-end test suite and visual regression suite are not included.
 
-## AI Usage and Conversation Records
+## My AI Usage
 
-AI assistance was used during development for planning, test authoring, implementation support, debugging, documentation, and code review.
+I used AI tools as development assistants throughout this assessment, primarily **ChatGPT** and **OpenCode**.
 
-The project includes:
+### AI Tools and How I Used Them
 
-- [`AI_USAGE.md`](AI_USAGE.md): Description of AI tools, their contributions, human direction, and verification.
-- [`prompts/`](prompts/): Available AI conversation records and their accompanying documentation.
+**ChatGPT**
 
-The conversation-record documentation explains the scope and format of the available OpenCode and ChatGPT records. These records should not be interpreted as complete account-wide exports.
+I used ChatGPT for:
+
+- Understanding and interpreting the assessment requirements.
+- Discussing backend and frontend architecture.
+- Planning development milestones.
+- Reviewing implementation decisions.
+- Troubleshooting development issues.
+- Improving documentation and preparing submission deliverables.
+
+**OpenCode**
+
+I used OpenCode as my primary AI coding assistant during implementation.
+
+I used it for:
+
+- Repository inspection and codebase analysis.
+- Test-driven development and test authoring.
+- Backend and frontend implementation support.
+- Debugging and resolving implementation issues.
+- Code review and refactoring suggestions.
+- Documentation and development workflow assistance.
+
+The OpenCode session used DeepSeek V4.1 Flash Free, as reported by the session.
+
+### Development Workflow and Human Oversight
+
+I directed the development process milestone by milestone, starting with the backend foundation, followed by authentication, event management, booking management, and the React frontend.
+
+I used a test-first approach for the main backend features, reviewed implementation decisions, and ran automated tests against PostgreSQL.
+
+I also performed concurrency checks to verify that booking and cancellation operations maintained inventory consistency.
+
+AI-generated suggestions were treated as assistance rather than automatically accepted solutions. I reviewed the resulting code and used automated tests, type-checking, linting, and production builds to verify the application.
+
+### My Reflection
+
+AI tools significantly accelerated development by helping me explore implementation approaches, generate and improve tests, debug issues, and work through unfamiliar problems.
+
+However, using AI also required careful review. Generated code was not assumed to be correct simply because it compiled or passed an initial test.
+
+I had to understand the database transactions, authorization rules, API behavior, and concurrency requirements to evaluate whether the implementation was reliable.
+
+The most valuable outcome was not simply faster code generation, but using AI as a development partner while retaining responsibility for technical decisions, verification, and the final application.
+
+For a more detailed breakdown of AI contributions, verification results, limitations, and conversation records, see [`AI_USAGE.md`](AI_USAGE.md).
+
+## AI Conversation Records
+
+The `prompts/` directory contains the AI conversation records available at the time of submission.
+
+It includes:
+
+- A redacted raw database-session export from OpenCode.
+- A print-to-PDF record of the available ChatGPT assessment conversation.
+- A README explaining the scope, format, and limitations of these records.
+
+These files should not be interpreted as complete account-wide exports or a complete history of every AI interaction. The accompanying [`prompts/README.md`](prompts/README.md) documents the available records and their limitations.
 
 ## License
 
